@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser-arcade-physics.min.js"></script>
+</head>
+<body>
+    <script>
+    var config = {
+        type: Phaser.AUTO,
+        width: 800,
+        height: 400,
+        physics: {
+            default: 'arcade',
+            arcade: {
+                gravity: { y: 300 },
+                debug: false
+            }
+        },
+        scene: {
+            preload: preload,
+            create: create,
+        }
+    };
+
+    var game = new Phaser.Game(config);
+
+    function preload ()
+    {
+        // Load background
+        this.load.image("background", "assets/background/background_2.png");
+
+        // Load floor
+        this.load.spritesheet("floor", "assets/background/floor_tiles.png", {
+            frameWidth: 48,
+            frameHeight: 48
+        });
+
+        // Load decorations
+        this.load.image("barrel1", "assets/decoration/barrel_1.png");
+        this.load.image("green_coral_3", "assets/decoration/green_coral_3.png");
+    }
+
+    var platforms;
+
+    function create ()
+    {
+        // Background
+        for (var j = 0; j < 400/32; j++) {
+            for (var i = 0; i < 800/32; i++) {
+                var background = this.add.image(32/2 + 32*i, 32 + 64*j, 'background');
+                background.angle = (j % 2) * 180;
+            }
+        }
+
+        // Floor
+        for (var i = 0; i < 800/48; i++) {
+            var floor = this.add.sprite(48/2 + 48*i, 400-48/2, 'floor', 2);
+        }
+
+        // Decorations
+        var coral = this.add.image(48/2 + 48*2 + 20, 400-60, 'green_coral_3');
+        var barrel = this.add.image(48/2 + 48*2, 400-48, 'barrel1');
+
+    }
+    </script>
+</body>
+</html>
